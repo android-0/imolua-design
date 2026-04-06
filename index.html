@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Android Zero">
+    <meta name="description" content="ImoLua Programming Language Design and Rationale.">
+
+    <title>ImoLua Design | Android Zero</title>
+
+    <style>
+        html { padding: 0; margin: 0 auto; max-width: 700px; line-height: 1.6; }
+        pre { overflow: auto; background: #eef; padding: 1rem; }
+        code { font-size: 1rem; background: #eef; }
+
+        body { counter-reset: chap; }
+
+        h2 {
+            counter-increment: chap;
+            counter-reset: sec;
+        }
+        h2::before { content: counter(chap) " "; }
+
+        h3 {
+            counter-increment: sec;
+            counter-reset: sub;
+        }
+        h3::before { content: counter(chap) "." counter(sec) " "; }
+
+        h4 {
+            counter-increment: sub;
+        }
+        h4::before { content: counter(chap) "." counter(sec) "." counter(sub) " "; }
+    </style>
+</head>
+
+
+<body>
+
+<h1>ImoLua Design</h1>
+
+<p>Created: 31-03-2026. Updated: 06-04-2026.
+
+<p>Most of the rules correspond to the tests.
+
+<p><b>Contents</b>
+
+<ol>
+<li> <a href="#interface">Interface</a>
+<li> <a href="#class">Class</a>
+</ol>
+
+<hr><!-- ========================================================= -->
+
+
+<h2 id="interface">Interface</h2>
+
+<pre><code>interface Arith
+    add: (Int, Int) -> Int
+    sub: (Int, Int) -> Int
+end
+</code></pre>
+
+
+<h3>Rules</h3>
+
+<h4>Interface name must be capitalized</h4>
+
+<p>For consistency.
+
+<h4>Interface can be empty</h4>
+
+<p>Interface is nominally typed.
+
+<h4>Interface is erased</h4>
+
+<p>Similar to Typescript.
+
+<hr><!-- ========================================================= -->
+
+
+<h2 id="class">Class</h2>
+
+<pre><code>class User
+    data
+        id: Int
+        name: Str
+    end
+    new(id: Int, name: Str) -> Self
+        return ^Self {id = id, name = name}
+    end
+end
+</code></pre>
+
+
+<h3>Rules</h3>
+
+<h4>Class name must be capitalized</h4>
+
+<p>For consistency.
+
+<p>This is similar to Ruby.
+
+<h4>Class must have data section</h4>
+
+<p>This is the fields. For easy parsing. Might change later.
+
+<h4>data section must be directly after class name</h4>
+
+<p>This is obvious.
+
+<h4>data section must contain at least one field</h4>
+
+<p>Empty class is mostly for utility. In ImoLua, to make utility class
+you can use <code>Lone</code> object (later).
+
+<h4>No special separator (like comma or semicolon) between fields in data section</h4>
+
+<p>ImoLua can parse it without ambiguity.
+
+<h4>Class must have <code>new</code> constructor</h4>
+
+<p>Javascript's <code>constructor</code> is too long to type.
+There is no implicit constructor.
+
+<h4>All fields and methods are public</h4>
+
+<p>Might change later.
+
+<h4>Inside a class, you must refer to it as <code>Self</code> instead of the class name</h4>
+
+<p>There is only one way to do thing.
+
+<h4>To instatiate a class C, call it and pass the args of <code>new</code> constructor</h4>
+
+<p>For above example:
+
+<pre><code>let a = User(1, "Alex")
+</code></pre>
+
+<h4>Don't instatiate using <code>new</code> constructor</h4>
+
+<p><code>new</code> is not callable.
+
+<h4>Instance method is called with implicit <code>self</code> argument</h4>
+
+<p>Follows Lua.
+
+<h4>You cannot access instance method without calling it</h4>
+
+<p>Class is immutable. You cannot assign instance method to variable
+because <code>self</code> will not bound.
+
+<h4>Call instance method with <code>:</code></h4>
+
+<p>To differentatiate it with field/map access.
+
+<pre><code>a:method(args)
+</code></pre>
+
+<h4>Don't call instance method with <code>.</code></h4>
+
+<pre><code>a.method(args)  -- Wrong.
+</code></pre>
+
+<h4>Access instance field with <code>.</code></h4>
+
+<pre><code>let id = a.id
+</code></pre>
+
+<h4>Class cannot be reopened</h4>
+
+<p>Not like Ruby and JS.
+
+<hr><!-- ========================================================= -->
+
+<p>End.
+
+</body>
+</html>
